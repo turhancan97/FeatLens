@@ -6,6 +6,13 @@ All notable changes to **FeatLens** are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+- Offline CPU tests for the Hugging Face, torch.hub and external-repository adapters
+  (`tests/test_adapters.py`); CI now installs the `hf` extra so they run on every job
+  ([#39](https://github.com/turhancan97/FeatLens/pull/39), thanks
+  [@cloudgpuapp](https://github.com/cloudgpuapp); closes
+  [#21](https://github.com/turhancan97/FeatLens/issues/21)).
+
 ## [0.4.0] - 2026-11-27
 
 ### Added
