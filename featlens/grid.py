@@ -163,7 +163,9 @@ class FeatureGrid:
 
     def _shared_per_layer_stats(self, all_feats, n_cols):
         """One robust PCA basis per layer column, fitted on every model's patches at that layer."""
-        dims = {label: int(f.shape[2]) for (label, _), f in zip(self._models, all_feats)}
+        dims = {
+            label: int(f.shape[2]) for (label, _), f in zip(self._models, all_feats, strict=True)
+        }
         if len(set(dims.values())) > 1:
             raise ValueError(
                 "basis='shared_per_layer' needs models with the same feature dimension, since a "

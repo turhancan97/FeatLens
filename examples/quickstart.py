@@ -35,7 +35,7 @@ def _compare_models():
 
     models = [("dino_vitb16", "DINO"), ("dinov2_vitb14", "DINOv2"), ("clip_large_openai", "CLIP")]
     fig, axes = plt.subplots(1, 3, figsize=(12, 4.3))
-    for ax, (spec, label) in zip(axes.ravel(), models):
+    for ax, (spec, label) in zip(axes.ravel(), models, strict=True):
         ex = FeatureExtractor(spec, layers=[-1], img_size=448)
         feats = ex.forward(ex.load_images([IMAGES / "cat_hires.jpg"]))  # [1, 1, D, h, w]
         ax.imshow(methods.colorize(feats[0, 0].permute(1, 2, 0), "pca"), interpolation="nearest")
@@ -66,7 +66,7 @@ def _compare_b16_market():
         ("perception_encoder_vitb16", "Perception Encoder"),
     ]
     fig, axes = plt.subplots(2, 3, figsize=(12, 8.4))
-    for ax, (spec, label) in zip(axes.ravel(), models):
+    for ax, (spec, label) in zip(axes.ravel(), models, strict=True):
         ex = FeatureExtractor(spec, layers=[-1], img_size=1024)
         feats = ex.forward(ex.load_images([IMAGES / "market.jpg"]))  # [1, 1, D, h, w]
         ax.imshow(methods.colorize(feats[0, 0].permute(1, 2, 0), "pca"), interpolation="nearest")

@@ -67,7 +67,7 @@ def test_hf_adapter_reads_local_vit_hidden_states(tmp_path):
         states = loaded.model(images, output_hidden_states=True).hidden_states
 
     assert maps.shape == (2, 2, 8, 2, 2)
-    for output, state in zip(maps.unbind(1), (states[2], states[1])):
+    for output, state in zip(maps.unbind(1), (states[2], states[1]), strict=True):
         expected = state[:, 1:].transpose(1, 2).reshape_as(output)
         torch.testing.assert_close(output, expected)
 

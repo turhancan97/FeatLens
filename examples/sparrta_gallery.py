@@ -84,7 +84,7 @@ def figure(scene: str, tiles: list, out: Path) -> None:
     cols = 7
     fig, axes = plt.subplots(2, cols, figsize=(cols * 2.2, 2 * 2.45))
     panels = [("input", np.asarray(Image.open(SCENES[scene]).convert("RGB")))] + tiles
-    for ax, (title, img) in zip(axes.ravel(), panels):
+    for ax, (title, img) in zip(axes.ravel(), panels, strict=True):
         ax.imshow(img, interpolation="nearest")
         ax.set_title(title, fontsize=10)
         ax.set_xticks([])
