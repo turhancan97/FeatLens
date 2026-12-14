@@ -24,6 +24,11 @@ All notable changes to **FeatLens** are documented here. The format is based on
   [#21](https://github.com/turhancan97/FeatLens/issues/21)).
 
 ### Changed
+- The documentation build installs pinned versions from `docs/requirements.txt` (without
+  FeatLens or PyTorch), so upstream releases can't break `mkdocs build --strict` unannounced
+  ([#53](https://github.com/turhancan97/FeatLens/pull/53), thanks
+  [@flaviomartil](https://github.com/flaviomartil); closes
+  [#50](https://github.com/turhancan97/FeatLens/issues/50)).
 - Every `zip()` call now states its length expectation (`strict=True`, or `strict=False` with a
   reason) and ruff's `B905` check is enabled
   ([#54](https://github.com/turhancan97/FeatLens/pull/54), thanks
