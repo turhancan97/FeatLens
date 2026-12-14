@@ -26,15 +26,22 @@ taking part is expected to follow the
 git clone https://github.com/turhancan97/FeatLens.git
 cd FeatLens
 pip install -e ".[all]"        # editable install with every backend extra
-pip install pytest mkdocs-material mkdocstrings[python]
+pip install pytest
+pip install -r docs/requirements.txt  # pinned docs dependencies (no package install needed)
 ```
+
+`docs/requirements.txt` is the single source for the documentation build dependencies (exact pins,
+including `pymdown-extensions`). CI installs the same file, so local and CI builds match without
+reinstalling `featlens` or PyTorch. Do not install `mkdocs-material` / `mkdocstrings` separately;
+bump the pins in `docs/requirements.txt` instead and re-run `mkdocs build --strict`.
 
 ## Before you push
 
 - Lint and format with [ruff](https://docs.astral.sh/ruff/): `ruff check --fix . && ruff format .`,
   or `pip install pre-commit && pre-commit install` to run it on every commit. CI checks both.
 - Run the test suite: `pytest -q`.
-- For documentation changes, build the site strictly: `mkdocs build --strict`.
+- For documentation changes, install the pinned docs dependencies once with
+  `pip install -r docs/requirements.txt`, then build the site strictly: `mkdocs build --strict`.
 - New behavior should come with a test; a new model should be verified to **load and forward**
   to a valid `[B, L, D, h, w]` stack (see `tests/test_smoke.py` and `tests/test_demo.py`).
 - Keep changes focused and match the surrounding style.

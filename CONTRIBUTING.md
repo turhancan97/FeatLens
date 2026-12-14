@@ -28,8 +28,15 @@ Everyone taking part in FeatLens is expected to follow our
 git clone https://github.com/turhancan97/FeatLens.git
 cd FeatLens
 pip install -e ".[all]"        # editable install with every backend extra
-pip install pytest mkdocs-material "mkdocstrings[python]"
+pip install pytest
+pip install -r docs/requirements.txt  # pinned docs dependencies (no package install needed)
 ```
+
+`docs/requirements.txt` is the single source for the documentation build dependencies (exact pins,
+including `pymdown-extensions`). CI installs the same file (`.github/workflows/docs.yml`), so local
+and CI builds match without reinstalling `featlens` or PyTorch. Do not install `mkdocs-material` /
+`mkdocstrings` separately; bump the pins in `docs/requirements.txt` instead and re-run
+`mkdocs build --strict`.
 
 Install PyTorch for your platform first (https://pytorch.org).
 
@@ -48,7 +55,8 @@ Install PyTorch for your platform first (https://pytorch.org).
   once with `pip install pre-commit && pre-commit install` so it runs on every commit.
 - **Tests:** `pytest -q` (the suite uses small models with `pretrained=False`, so it runs on CPU
   without network).
-- **Docs:** for documentation changes, build the site strictly — `mkdocs build --strict`.
+- **Docs:** for documentation changes, install the pinned docs dependencies once with
+  `pip install -r docs/requirements.txt`, then build the site strictly: `mkdocs build --strict`.
 - **New behavior** should come with a test.
 - **A new model** should be verified to **load and forward** to a valid `[B, L, D, h, w]` stack —
   see `tests/test_smoke.py`, and `test_depth_for_every_registry_model` in `tests/test_demo.py`,
