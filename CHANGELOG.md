@@ -7,6 +7,11 @@ All notable changes to **FeatLens** are documented here. The format is based on
 ## [Unreleased]
 
 ### Added
+- A test that the version agrees across `pyproject.toml`, `featlens.__version__` and
+  `CITATION.cff`, and that `CHANGELOG.md` has a section for it
+  ([#52](https://github.com/turhancan97/FeatLens/pull/52), thanks
+  [@flaviomartil](https://github.com/flaviomartil); closes
+  [#47](https://github.com/turhancan97/FeatLens/issues/47)).
 - `basis="shared_per_layer"` for `grid` / `compare` / `FeatureGrid` (and `--basis` on the CLI): one
   PCA basis per layer, shared by all models, so colors are comparable across models that share a
   feature space, such as a fine-tuned model and its pretrained base. Models must have the same
@@ -19,6 +24,11 @@ All notable changes to **FeatLens** are documented here. The format is based on
   [#21](https://github.com/turhancan97/FeatLens/issues/21)).
 
 ### Changed
+- Every `zip()` call now states its length expectation (`strict=True`, or `strict=False` with a
+  reason) and ruff's `B905` check is enabled
+  ([#54](https://github.com/turhancan97/FeatLens/pull/54), thanks
+  [@andrewcb22](https://github.com/andrewcb22); closes
+  [#51](https://github.com/turhancan97/FeatLens/issues/51)).
 - The codebase is linted and formatted with [ruff](https://docs.astral.sh/ruff/) (configured in
   `pyproject.toml`), checked by a new **Lint** CI workflow and an optional pre-commit hook. The
   one-off formatting commit is listed in `.git-blame-ignore-revs`
