@@ -61,8 +61,6 @@ extend-exclude = ["*.md"]
 [tool.ruff.lint]
 # pycodestyle errors, pyflakes, import sorting, pyupgrade, bugbear.
 select = ["E", "F", "I", "UP", "B"]
-# zip(strict=...) changes behavior (raises on length mismatch); adopt it case by case, not blanket.
-ignore = ["B905"]
 
 [tool.ruff.lint.per-file-ignores]
 # Manim scenes use its standard `from manim import *` idiom; scripts set sys.path before imports.

@@ -138,7 +138,8 @@ def _make_montage(image_paths: Sequence[str], titles: Sequence[str], out: PathLi
     fig, axes = plt.subplots(nrows, ncols, figsize=(3.2 * ncols, 3.4 * nrows), squeeze=False)
     for ax in axes.ravel():
         ax.axis("off")
-    for ax, path, title in zip(axes.ravel(), image_paths, titles):
+    # The grid can have more cells than images (they stay blank), so the lengths differ on purpose.
+    for ax, path, title in zip(axes.ravel(), image_paths, titles, strict=False):
         ax.imshow(Image.open(path))
         ax.set_title(title, fontsize=10)
     fig.tight_layout()

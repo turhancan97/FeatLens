@@ -92,7 +92,7 @@ class ColdOpen(NarratedScene):
             nums = VGroup(
                 *[
                     label(f"{v:+.1f}", 13, TEXT).move_to(cells[i])
-                    for i, v in zip(range(0, 196, 9), DATA["coords"][::9, 0] / 10)
+                    for i, v in zip(range(0, 196, 9), DATA["coords"][::9, 0] / 10, strict=True)
                 ]
             )
             self.play(
@@ -298,8 +298,8 @@ class TokensScene(NarratedScene):
                 ]
                 self.play(
                     packet.animate.move_to(blocks[k]),
-                    *[b.animate.set_fill(n) for b, n in zip(packet[1], new[:7])],
-                    *[b.animate.set_fill(n) for b, n in zip(packet[3], new[7:])],
+                    *[b.animate.set_fill(n) for b, n in zip(packet[1], new[:7], strict=True)],
+                    *[b.animate.set_fill(n) for b, n in zip(packet[3], new[7:], strict=True)],
                     blocks[k].animate.set_fill(opacity=0.45),
                     run_time=sweep / 11,
                     rate_func=linear,
@@ -396,7 +396,7 @@ class TokensScene(NarratedScene):
             arrows = VGroup(
                 *[
                     Arrow(b.get_bottom(), t, buff=0.1, color=TEXT_DIM, stroke_width=3)
-                    for b, t in zip(badges, targets)
+                    for b, t in zip(badges, targets, strict=True)
                 ]
             )
             self.play(FadeOut(fmap), FadeOut(dims), FadeOut(sub), run_time=0.6)
@@ -447,10 +447,13 @@ class MethodsScene(NarratedScene):
         tiles = Group(*[image(ASSETS / "methods" / f"{n}.png", height=2.9) for n, _ in names])
         tiles.arrange(RIGHT, buff=0.35).shift(UP * 0.35)
         caps = VGroup(
-            *[label(t, 26, TEXT).next_to(m, DOWN, 0.3) for m, (_, t) in zip(tiles, names)]
+            *[
+                label(t, 26, TEXT).next_to(m, DOWN, 0.3)
+                for m, (_, t) in zip(tiles, names, strict=True)
+            ]
         )
         colors = [SEED, CLUSTERS[1], TEXT, EMPHASIS]
-        for cap, col in zip(caps, colors):
+        for cap, col in zip(caps, colors, strict=True):
             cap.set_color(col)
         model = label("DINOv2 ViT-B/14 · last layer", 22, TEXT_DIM).move_to(DOWN * 2.3)
 
@@ -508,7 +511,10 @@ class BeyondScene(NarratedScene):
         )
         tiles.arrange_in_grid(rows=2, cols=3, buff=(0.3, 0.75)).shift(RIGHT * 1.6 + UP * 0.3)
         caps = VGroup(
-            *[label(name, 21, TEXT).next_to(t, DOWN, 0.12) for t, (_, name) in zip(tiles, models)]
+            *[
+                label(name, 21, TEXT).next_to(t, DOWN, 0.12)
+                for t, (_, name) in zip(tiles, models, strict=True)
+            ]
         )
         market = image(REPO / "examples" / "images" / "market.jpg", width=3.1).to_edge(
             LEFT, buff=0.5
@@ -527,7 +533,10 @@ class BeyondScene(NarratedScene):
             self.play(FadeIn(market), FadeIn(market_cap), run_time=0.7)
             self.play(
                 LaggedStart(
-                    *[FadeIn(Group(t, c), shift=UP * 0.2) for t, c in zip(tiles, caps)],
+                    *[
+                        FadeIn(Group(t, c), shift=UP * 0.2)
+                        for t, c in zip(tiles, caps, strict=True)
+                    ],
                     lag_ratio=0.35,
                 ),
                 run_time=max(2.0, vo.duration - 2.0),
@@ -607,7 +616,7 @@ class CodeScene(NarratedScene):
         caps = VGroup(
             *[
                 label(f"layer {n}", 22, LAYER).next_to(t, DOWN, 0.15)
-                for t, n in zip(tiles, (2, 5, 8, 11))
+                for t, n in zip(tiles, (2, 5, 8, 11), strict=True)
             ]
         )
 
@@ -618,7 +627,10 @@ class CodeScene(NarratedScene):
             self.play(AddTextLetterByLetter(code, time_per_char=0.03))
             self.play(
                 LaggedStart(
-                    *[FadeIn(Group(t, c), shift=UP * 0.2) for t, c in zip(tiles, caps)],
+                    *[
+                        FadeIn(Group(t, c), shift=UP * 0.2)
+                        for t, c in zip(tiles, caps, strict=True)
+                    ],
                     lag_ratio=0.25,
                 ),
                 run_time=1.6,

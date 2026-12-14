@@ -162,7 +162,7 @@ class PCAScene(NarratedScene):
                         Circle(0.55, color=c, fill_opacity=0.9, stroke_width=0),
                         label(n, 30, BACKGROUND, weight=BOLD),
                     )
-                    for c, n in zip(axis_colors, "RGB")
+                    for c, n in zip(axis_colors, "RGB", strict=True)
                 ]
             ).arrange(RIGHT, buff=0.5)
             three = label("we can see 3", 30, TEXT_DIM).next_to(rgb, DOWN)
@@ -313,7 +313,7 @@ class PCAScene(NarratedScene):
             robust_text = label("range = median ± 2 · MAD", 22, TEXT_DIM).move_to(range_text)
             clamped = [
                 t.animate.set_x(float(np.clip(xpos(v), xpos(lo), xpos(hi))))
-                for t, v in zip(ticks, pc1)
+                for t, v in zip(ticks, pc1, strict=True)
             ]
             self.play(
                 left_b.animate.set_x(xpos(lo) - 0.08),

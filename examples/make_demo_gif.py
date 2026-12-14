@@ -10,6 +10,7 @@ Run:  python examples/make_demo_gif.py
 
 import sys
 from io import BytesIO
+from itertools import pairwise
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # prefer the repo over any install
@@ -51,7 +52,7 @@ HOLD = 3  # frames held at each keypoint (a "click" pause)
 
 def _seed_path():
     path = []
-    for a, b in zip(KEYPOINTS, KEYPOINTS[1:]):
+    for a, b in pairwise(KEYPOINTS):
         for _ in range(HOLD):
             path.append(a)
         for s in range(1, STEPS_BETWEEN + 1):
