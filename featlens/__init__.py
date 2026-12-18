@@ -24,7 +24,7 @@ from .extractor import FeatureExtractor
 from .grid import FeatureGrid
 from .video import video
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 __all__ = [
     "FeatureExtractor",
     "FeatureGrid",
