@@ -38,6 +38,8 @@ the docs site:
   <a href="https://turhancan97.github.io/FeatLens/#video-explainer"><img src="https://raw.githubusercontent.com/turhancan97/FeatLens/main/docs/assets/video/thumbnail.jpg" alt="How FeatLens works — 3-minute narrated explainer" width="70%"></a>
 </p>
 
+<p align="center">⭐ <strong>If FeatLens helps you, please star the repo</strong> — it helps others find it.</p>
+
 ## <img src="https://raw.githubusercontent.com/turhancan97/FeatLens/main/assets/icon-48.png" height="22" alt=""> Gallery
 
 All produced by `examples/quickstart.py`. The per-image rows below use **DINO ViT-S/8 at 768px**
@@ -331,7 +333,8 @@ version.
 ## <img src="https://raw.githubusercontent.com/turhancan97/FeatLens/main/assets/icon-48.png" height="22" alt=""> Citation
 
 If you use FeatLens in your research or project, please cite it. GitHub's **"Cite this repository"**
-button (from [`CITATION.cff`](CITATION.cff)) exports BibTeX/APA, or use:
+button (from [`CITATION.cff`](CITATION.cff)) exports BibTeX/APA, or use the entry below. A ⭐ on
+the repository is appreciated, too.
 
 ```bibtex
 @software{kargin_featlens,
