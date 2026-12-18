@@ -6,6 +6,8 @@ All notable changes to **FeatLens** are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-18
+
 ### Added
 - A test that the version agrees across `pyproject.toml`, `featlens.__version__` and
   `CITATION.cff`, and that `CHANGELOG.md` has a section for it
@@ -265,7 +267,8 @@ stack, an opt-in feature cache, and a hosted demo.
 - Public API (`grid` / `visualize` / `compare`), a `featlens` CLI, a friendly model registry,
   and MkDocs documentation.
 
-[Unreleased]: https://github.com/turhancan97/FeatLens/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/turhancan97/FeatLens/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/turhancan97/FeatLens/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/turhancan97/FeatLens/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/turhancan97/FeatLens/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/turhancan97/FeatLens/compare/v0.3.1...v0.3.2
