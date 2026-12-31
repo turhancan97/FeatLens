@@ -14,6 +14,12 @@ All notable changes to **FeatLens** are documented here. The format is based on
   per-patch cosine ≥ 0.9995 to float32). The feature cache keys on the precision
   ([#45](https://github.com/turhancan97/FeatLens/issues/45)).
 
+### Fixed
+- PCA feature-map colors are reproducible across caller RNG seeds, including shared bases and
+  foreground refits. The fit uses a private random projection and a fixed sign convention,
+  without advancing the caller's RNG. Colors may change once when upgrading from 0.5.x
+  ([#58](https://github.com/turhancan97/FeatLens/issues/58)).
+
 ## [0.5.0] - 2026-12-18
 
 ### Added
