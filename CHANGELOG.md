@@ -13,15 +13,18 @@ All notable changes to **FeatLens** are documented here. The format is based on
   an RTX 4090 at 1022 px, DINOv2 ViT-L/14 runs about 4× faster with near-identical maps (mean
   per-patch cosine ≥ 0.9995 to float32). The feature cache keys on the precision
   ([#45](https://github.com/turhancan97/FeatLens/issues/45)).
-- Shipped an empty PEP 561 `featlens/py.typed` marker (included in wheel and sdist via
-  `[tool.setuptools.package-data]`) so type checkers use FeatLens' type hints
-  ([#60](https://github.com/turhancan97/FeatLens/issues/60)).
+- A PEP 561 `py.typed` marker, included in the wheel and sdist, so type checkers use FeatLens'
+  type hints ([#65](https://github.com/turhancan97/FeatLens/pull/65), thanks
+  [@4104182](https://github.com/4104182); closes
+  [#60](https://github.com/turhancan97/FeatLens/issues/60)).
 
 ### Fixed
 - PCA feature-map colors are reproducible across caller RNG seeds, including shared bases and
   foreground refits. The fit uses a private random projection and a fixed sign convention,
   without advancing the caller's RNG. Colors may change once when upgrading from 0.5.x
-  ([#58](https://github.com/turhancan97/FeatLens/issues/58)).
+  ([#66](https://github.com/turhancan97/FeatLens/pull/66), thanks
+  [@bhumika-231206](https://github.com/bhumika-231206); closes
+  [#58](https://github.com/turhancan97/FeatLens/issues/58)).
 
 ## [0.5.0] - 2026-12-18
 
